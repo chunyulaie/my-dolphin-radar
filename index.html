@@ -27,11 +27,58 @@
         .accordion-body { background-color: #151b29; border: 1px solid #2d3548; color: #ffffff; }
         .star-tag { color: #a1a5b7; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; }
     </style>
+
+<style id="radar-mobile-style">
+.radar-mobile-links { display: none; }
+@media (max-width: 767.98px) {
+  .navbar.px-4 { padding-inline: 1rem !important; row-gap: .35rem; }
+  .navbar > .navbar-brand { white-space: normal; margin-right: 0; line-height: 1.35; font-size: 1.25rem !important; }
+  .navbar-brand small { display: block; }
+  .container-fluid.p-4 { padding: .8rem !important; }
+  .container-fluid > .row.mb-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem; margin: 0 0 1rem !important; }
+  .container-fluid > .row.mb-4 > div { width: 100%; padding: 0; }
+  .container-fluid > .row.mb-4 > div:nth-child(3) { grid-column: 1 / -1; }
+  .summary-box { padding: .65rem; height: 100%; }
+  .summary-box .fs-4 { font-size: clamp(1.05rem, 4.5vw, 1.35rem) !important; }
+  .card-header.fs-5, .card-header .fs-5 { font-size: 1rem !important; }
+  .radar-mobile-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .35rem; padding: .6rem .8rem; background: #12141c; }
+  .radar-mobile-links a { display: grid; place-items: center; min-height: 44px; font-size: .875rem;
+    text-align: center; color: #e4e6eb; background: #22293a; border-radius: .45rem; text-decoration: none; }
+  #radar-holdings { padding: .5rem; }
+  #radar-holdings thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #radar-holdings, #radar-holdings tbody { display: block; width: 100%; }
+  #radar-holdings tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid #384660; border-radius: .65rem; margin-bottom: .6rem; overflow: hidden; }
+  #radar-holdings tbody tr:last-child { margin-bottom: 0; }
+  #radar-holdings tbody td { display: block; min-width: 0; padding: .4rem .65rem;
+    overflow-wrap: anywhere; }
+  #radar-holdings tbody td::before { display: block; color: #a1a5b7; font-size: .75rem; font-weight: 600; }
+  #radar-holdings tbody td:first-child { grid-column: 1 / -1; background: #22293a !important; }
+  #radar-holdings tbody td:nth-child(2)::before { content: "買入日期"; }
+  #radar-holdings tbody td:nth-child(3)::before { content: "參考進場價"; }
+  #radar-holdings tbody td:nth-child(4)::before { content: "目前價"; }
+  #radar-holdings tbody td:nth-child(5)::before { content: "起跑門檻"; }
+  #radar-holdings tbody td:nth-child(6)::before { content: "鎖利線（最高）"; }
+  #radar-holdings tbody td:nth-child(7)::before { content: "生命均線（停損價）"; }
+  #radar-holdings tbody td:nth-child(8)::before { content: "當前損益"; }
+  #radar-holdings tbody td:nth-child(9)::before { content: "雷達狀態"; }
+  #radar-holdings tbody td:nth-child(4) { grid-row: 2; grid-column: 1; font-size: 1.15rem; }
+  #radar-holdings tbody td:nth-child(8) { grid-row: 2; grid-column: 2; font-size: 1.15rem; }
+  #radar-holdings tbody td[colspan] { grid-column: 1 / -1; }
+  .accordion-button { overflow-wrap: anywhere; }
+}
+</style>
 </head>
 <body>
 <nav class="navbar navbar-dark px-4 py-3">
     <span class="navbar-brand mb-0 h1 fs-3">🐬 海豚量化自適應指揮官儀表板 <small class="fs-6 text-muted-custom">v1.47 終極拔管版</small></span>
     <span class="text-muted-custom">📅 數據更新時間：2026-12-02</span>
+</nav>
+<nav class="radar-mobile-links" aria-label="報表捷徑">
+<a href="#radar-holdings">持股</a><a href="#radar-signals">選股</a>
+<a href="#optimizerAccordion">回測</a><a href="#radar-ledger">交易紀錄</a>
 </nav>
 <div class="container-fluid p-4">
     <div class="row mb-4">
@@ -74,7 +121,7 @@
             <div class="card">
                 <div class="card-header fs-5">💼 實戰持股狀態機雙向防線即時雷達</div>
                 <div class="table-responsive">
-                    <table class="table table-custom-dark mb-0">
+                    <table id="radar-holdings" class="table table-custom-dark mb-0">
                         <thead>
                             <tr>
                                 <th>代號/名稱</th><th>買入日期</th><th>參考進場價</th><th>目前價</th><th>起跑門檻</th>
@@ -674,8 +721,8 @@
             <div class="card mt-4">
                 <div class="card-header fs-5 bg-dark">
                     <button class="btn btn-link text-decoration-none fw-bold fs-5 w-100 text-start p-0 text-info" 
-                            type="button" data-bs-toggle="collapse" data-bs-target="#ledgerCollapse" 
-                            onclick="document.getElementById('ledgerCollapse').classList.toggle('show')">
+                            type="button" data-bs-toggle="collapse" data-bs-target="#ledgerCollapse" id="radar-ledger" aria-controls="ledgerCollapse" 
+                            >
                         📋 📂 [點擊展開] 📊 大帳本：歷史戰績移動清算回顧與策略檢討
                     </button>
                 </div>
@@ -691,7 +738,7 @@
         </div>
         <div class="col-12 col-xl-4">
             <div class="card">
-                <div class="card-header fs-5" style="color: #ff4a4a;">🔥【極端動能 · 鎖死漲停觀測區】</div>
+                <div class="card-header fs-5" style="color: #ff4a4a;" id="radar-signals">🔥【極端動能 · 鎖死漲停觀測區】</div>
                 <ul class="list-group list-group-flush" style="background-color: #1a1f2c;">
                     <li class="list-group-item bg-transparent text-muted-custom small py-3">今日無漲停鎖死標的。</li>
                 </ul>
